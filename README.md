@@ -19,17 +19,21 @@
 
 ## 安装
 
+从 0.1.14 起，最低支持 Android Studio Iguana 2023.2.1 和 IntelliJ IDEA 2023.2（Build 232）。插件使用 IDE 自带的 Java 运行时，无需修改项目 JDK。
+
 推荐直接通过 [JetBrains Marketplace 安装 Code2Prompt](https://plugins.jetbrains.com/plugin/33914-code2prompt-copy-code-context?noRedirect=true)。
 
-也可以使用 GitHub 安装包：
+如果 Marketplace 尚未提供 0.1.14 或更高版本，可使用 GitHub 安装包。
 
 1. 前往 [GitHub Release 页面](https://github.com/vinyumao/Code2Prompt/releases/latest)，下载最新的 `*-signed.zip` 安装包。
-2. 在 Android Studio 打开 **Settings → Plugins → ⚙ → Install Plugin from Disk…**。
+2. 在 Android Studio 或 IntelliJ IDEA 打开 **Settings → Plugins → ⚙ → Install Plugin from Disk…**。
 3. 选择下载的 ZIP 文件，并重启 IDE。
 
 ## 本地开发
 
 当前工程直接使用本机 Android Studio 作为 IntelliJ Platform 依赖。若 Android Studio 不在默认 macOS 安装位置，请修改 `gradle.properties` 中的 `platformPath` 与 `org.gradle.java.home`。
+
+Gradle 使用 Java 17 工具链编译插件。`buildPlugin` 会检查 ZIP 中的字节码版本，检查失败时会阻止签名。
 
 ```bash
 ./gradlew test buildPlugin
