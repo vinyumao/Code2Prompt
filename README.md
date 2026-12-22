@@ -29,6 +29,8 @@
 2. 在 Android Studio 或 IntelliJ IDEA 打开 **Settings → Plugins → ⚙ → Install Plugin from Disk…**。
 3. 选择下载的 ZIP 文件，并重启 IDE。
 
+Android Studio Iguana 2023.2.1 默认隐藏浮动工具栏。要显示它，请在 **Settings → Advanced Settings** 中取消勾选 **Hide floating toolbar for code editing**。插件会自动注册复制按钮。保持隐藏时仍可使用右键菜单或快捷键。
+
 ## 本地开发
 
 当前工程直接使用本机 Android Studio 作为 IntelliJ Platform 依赖。若 Android Studio 不在默认 macOS 安装位置，请修改 `gradle.properties` 中的 `platformPath` 与 `org.gradle.java.home`。
